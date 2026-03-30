@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Atelier Admin | Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "inverse-on-surface": "#f1f1f1",
+              "on-tertiary-fixed-variant": "#004d65",
+              "error": "#ba1a1a",
+              "on-error": "#ffffff",
+              "outline-variant": "#e4beba",
+              "on-surface": "#1a1c1c",
+              "surface-variant": "#e2e2e2",
+              "background": "#f9f9f9",
+              "surface-container-lowest": "#ffffff",
+              "surface-container-high": "#e8e8e8",
+              "secondary-fixed-dim": "#ffb3ac",
+              "tertiary-fixed-dim": "#7bd1f8",
+              "secondary-container": "#fd867d",
+              "surface-dim": "#dadada",
+              "on-primary-fixed": "#410003",
+              "inverse-primary": "#ffb3ac",
+              "error-container": "#ffdad6",
+              "on-primary-fixed-variant": "#930010",
+              "on-secondary-fixed-variant": "#802824",
+              "tertiary": "#005f7b",
+              "primary": "#af101a",
+              "on-secondary-container": "#741e1c",
+              "inverse-surface": "#2f3131",
+              "primary-fixed": "#ffdad6",
+              "on-background": "#1a1c1c",
+              "on-tertiary": "#ffffff",
+              "on-primary-container": "#fff2f0",
+              "tertiary-container": "#00799c",
+              "on-primary": "#ffffff",
+              "surface-bright": "#f9f9f9",
+              "on-secondary-fixed": "#410003",
+              "surface": "#f9f9f9",
+              "primary-container": "#d32f2f",
+              "surface-tint": "#ba1a20",
+              "on-surface-variant": "#5b403d",
+              "primary-fixed-dim": "#ffb3ac",
+              "on-tertiary-container": "#e9f7ff",
+              "on-tertiary-fixed": "#001f2a",
+              "secondary": "#9f3f39",
+              "on-secondary": "#ffffff",
+              "outline": "#8f6f6c",
+              "on-error-container": "#93000a",
+              "surface-container-highest": "#e2e2e2",
+              "surface-container-low": "#f3f3f3",
+              "surface-container": "#eeeeee",
+              "tertiary-fixed": "#bee9ff",
+              "secondary-fixed": "#ffdad6"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Plus Jakarta Sans"],
+              "label": ["Plus Jakarta Sans"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        h1, h2, h3 { font-family: 'Manrope', sans-serif; }
+        
+        /* Mobile menu toggling */
+        #mobile-menu {
+            transition: transform 0.3s ease-in-out;
+        }
+        #mobile-menu.hidden-menu {
+            transform: translateX(-100%);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface flex flex-col md:flex-row min-h-screen">
+<!-- Mobile Menu Overlay -->
+<div class="fixed inset-0 bg-black/50 z-40 hidden md:hidden" id="menu-overlay" onclick="toggleMobileMenu()"></div>
+<!-- SideNavBar (Mobile & Desktop) -->
+<aside class="fixed inset-y-0 left-0 w-72 bg-zinc-50 border-r-0 z-50 p-6 space-y-8 shadow-2xl md:shadow-sm md:sticky md:flex md:flex-col md:h-screen md:translate-x-0 hidden-menu md:block rounded-r-2xl transition-transform duration-300" id="mobile-menu">
+<div class="flex items-center justify-between md:block">
+<div class="flex items-center space-x-3 mb-0 md:mb-4">
+<div class="w-10 h-10 bg-primary flex items-center justify-center rounded-xl text-on-primary">
+<span class="material-symbols-outlined text-xl" data-icon="architecture">architecture</span>
+</div>
+<div>
+<h1 class="text-xl font-bold text-zinc-900 tracking-tight">Atelier Admin</h1>
+<p class="font-['Manrope'] uppercase tracking-widest text-[10px] font-semibold text-zinc-500">Master Tailor</p>
+</div>
+</div>
+<button class="md:hidden p-2 text-zinc-400" onclick="toggleMobileMenu()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<nav class="flex-1 flex flex-col space-y-2">
+<a class="bg-white text-red-700 rounded-xl shadow-sm flex items-center px-4 py-3 space-x-3 group transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-['Manrope'] uppercase tracking-widest text-xs font-semibold">Dashboard</span>
+</a>
+<a class="text-zinc-500 hover:bg-zinc-200/50 rounded-xl flex items-center px-4 py-3 space-x-3 group transition-all hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="Receipt_long">receipt_long</span>
+<span class="font-['Manrope'] uppercase tracking-widest text-xs font-semibold">Active Orders</span>
+</a>
+<a class="text-zinc-500 hover:bg-zinc-200/50 rounded-xl flex items-center px-4 py-3 space-x-3 group transition-all hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-['Manrope'] uppercase tracking-widest text-xs font-semibold">Inventory</span>
+</a>
+<a class="text-zinc-500 hover:bg-zinc-200/50 rounded-xl flex items-center px-4 py-3 space-x-3 group transition-all hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="font-['Manrope'] uppercase tracking-widest text-xs font-semibold">Client Directory</span>
+</a>
+<a class="text-zinc-500 hover:bg-zinc-200/50 rounded-xl flex items-center px-4 py-3 space-x-3 group transition-all hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-['Manrope'] uppercase tracking-widest text-xs font-semibold">Financials</span>
+</a>
+<a class="text-zinc-500 hover:bg-zinc-200/50 rounded-xl flex items-center px-4 py-3 space-x-3 group transition-all hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-['Manrope'] uppercase tracking-widest text-xs font-semibold">Settings</span>
+</a>
+</nav>
+<div class="pt-6 border-t border-zinc-200 space-y-4">
+<button class="w-full bg-gradient-to-tr from-primary to-primary-container text-on-primary py-3 rounded-xl font-bold text-sm shadow-md hover:scale-[1.02] transition-transform duration-200 active:scale-95">
+            Create New Order
+        </button>
+<div class="flex flex-col space-y-1">
+<a class="text-zinc-500 hover:text-zinc-900 transition-colors flex items-center px-4 py-2 space-x-3 text-xs font-semibold" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="help">help</span>
+<span>Support</span>
+</a>
+<a class="text-zinc-500 hover:text-red-700 transition-colors flex items-center px-4 py-2 space-x-3 text-xs font-semibold" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="logout">logout</span>
+<span>Logout</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 bg-white min-h-screen overflow-y-auto">
+<!-- Header -->
+<header class="w-full px-4 md:px-8 py-4 md:py-6 flex justify-between items-center sticky top-0 bg-white/80 backdrop-blur-md z-30 border-b border-zinc-50 md:border-none">
+<div class="flex items-center space-x-4 md:space-x-0">
+<button class="md:hidden p-2 -ml-2 text-zinc-700" onclick="toggleMobileMenu()">
+<span class="material-symbols-outlined text-3xl">menu</span>
+</button>
+<div>
+<h2 class="text-xl md:text-2xl font-black text-on-surface tracking-tighter">Production Overview</h2>
+<p class="text-on-surface-variant text-[10px] md:text-sm font-medium">Tuesday, Oct 24 <span class="hidden sm:inline">• Precision in every stitch</span></p>
+</div>
+</div>
+<div class="flex items-center space-x-4 md:space-x-6">
+<div class="relative group">
+<span class="material-symbols-outlined text-zinc-400 group-hover:text-primary transition-colors cursor-pointer" data-icon="notifications">notifications</span>
+<span class="absolute -top-1 -right-1 w-2 h-2 bg-primary rounded-full ring-2 ring-white"></span>
+</div>
+<div class="flex items-center space-x-2 md:space-x-3 border-l pl-4 md:pl-6 border-zinc-100">
+<div class="text-right hidden sm:block">
+<p class="text-sm font-bold text-on-surface">Admin Profile</p>
+<p class="text-[10px] font-semibold text-primary uppercase tracking-wider">Super Admin</p>
+</div>
+<img alt="Admin Profile" class="w-8 h-8 md:w-10 md:h-10 rounded-full object-cover ring-2 ring-primary/10" data-alt="close-up portrait of a professional man in a sharp tailored suit against a clean studio background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5Q4Yh1tL7maW0JggczxK5hQs8o-e9Z-hj8Oe_6gdnDFqmTi15ihNKJSEX9mLnKrge90SP9zjH6-idSd7eMHfSRkVYecB3XJusAGE52Hy__vjF7NUvm9LalENHQ4k3UOodv-75ShdcjEhwhFNdtAeS39iCiAY6zhQfi0YQoBUNQKpcmaHjhzH5lb1-kIyGQF7ffg8PvLOAbQScyDWSjgagK2uKYFlIaYjr2CbwB7BSWmziYvKpZi3CvwrBn0ea3_Z_xSr-2CiAuV8"/>
+</div>
+</div>
+</header>
+<div class="px-4 md:px-8 pb-12 pt-4">
+<!-- Stats Grid - adapted for mobile (carousel feel or stacked) -->
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 mb-8 md:mb-12">
+<div class="bg-surface-container-low p-6 md:p-8 rounded-2xl relative overflow-hidden transition-all hover:shadow-lg hover:shadow-zinc-200/50">
+<div class="relative z-10">
+<p class="font-['Manrope'] uppercase tracking-widest text-[10px] md:text-[11px] font-bold text-on-surface-variant mb-1 md:mb-2">Total Orders</p>
+<div class="flex items-baseline space-x-2">
+<span class="text-3xl md:text-4xl font-black text-on-surface tracking-tighter">1,284</span>
+<span class="text-xs font-bold text-primary">+12%</span>
+</div>
+</div>
+<div class="absolute right-4 md:right-6 bottom-4 md:bottom-6 opacity-10">
+<span class="material-symbols-outlined text-6xl md:text-7xl text-primary" data-icon="shopping_bag">shopping_bag</span>
+</div>
+<div class="absolute bottom-0 left-0 w-full h-1 bg-primary"></div>
+</div>
+<div class="bg-surface-container-low p-6 md:p-8 rounded-2xl relative overflow-hidden transition-all hover:shadow-lg hover:shadow-zinc-200/50">
+<div class="relative z-10">
+<p class="font-['Manrope'] uppercase tracking-widest text-[10px] md:text-[11px] font-bold text-on-surface-variant mb-1 md:mb-2">Revenue (Oct)</p>
+<div class="flex items-baseline space-x-2">
+<span class="text-3xl md:text-4xl font-black text-on-surface tracking-tighter">$42.5k</span>
+<span class="text-xs font-bold text-primary">+8.4%</span>
+</div>
+</div>
+<div class="absolute right-4 md:right-6 bottom-4 md:bottom-6 opacity-10">
+<span class="material-symbols-outlined text-6xl md:text-7xl text-primary" data-icon="payments">payments</span>
+</div>
+<div class="absolute bottom-0 left-0 w-full h-1 bg-primary/20"></div>
+</div>
+<div class="bg-surface-container-low p-6 md:p-8 rounded-2xl relative overflow-hidden transition-all hover:shadow-lg hover:shadow-zinc-200/50 sm:col-span-2 lg:col-span-1">
+<div class="relative z-10">
+<p class="font-['Manrope'] uppercase tracking-widest text-[10px] md:text-[11px] font-bold text-on-surface-variant mb-1 md:mb-2">In Production</p>
+<div class="flex items-baseline space-x-2">
+<span class="text-3xl md:text-4xl font-black text-on-surface tracking-tighter">156</span>
+<span class="text-xs font-bold text-zinc-400">Stable</span>
+</div>
+</div>
+<div class="absolute right-4 md:right-6 bottom-4 md:bottom-6 opacity-10">
+<span class="material-symbols-outlined text-6xl md:text-7xl text-primary" data-icon="apparel">apparel</span>
+</div>
+<div class="absolute bottom-0 left-0 w-full h-1 bg-primary/20"></div>
+</div>
+</section>
+<!-- Main Dashboard Area -->
+<div class="flex flex-col lg:flex-row gap-8">
+<!-- Orders Section: Table on Desktop, Cards on Mobile -->
+<div class="flex-1 min-w-0">
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
+<h3 class="text-xl font-bold text-on-surface tracking-tight">Recent Commissions</h3>
+<div class="flex space-x-2 w-full sm:w-auto">
+<button class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs font-bold bg-surface-container-high hover:bg-surface-container-highest transition-colors">Export PDF</button>
+<button class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs font-bold bg-primary text-on-primary hover:bg-primary-container transition-colors">Manage All</button>
+</div>
+</div>
+<!-- Desktop Table View -->
+<div class="hidden md:block bg-white rounded-2xl overflow-hidden shadow-[0_20px_40px_rgba(26,28,28,0.04)] border border-zinc-50">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-surface-container-low">
+<th class="px-6 py-4 font-['Manrope'] uppercase tracking-widest text-[10px] font-bold text-on-surface-variant">Order ID</th>
+<th class="px-6 py-4 font-['Manrope'] uppercase tracking-widest text-[10px] font-bold text-on-surface-variant">Client</th>
+<th class="px-6 py-4 font-['Manrope'] uppercase tracking-widest text-[10px] font-bold text-on-surface-variant">Garment Type</th>
+<th class="px-6 py-4 font-['Manrope'] uppercase tracking-widest text-[10px] font-bold text-on-surface-variant">Status</th>
+<th class="px-6 py-4 font-['Manrope'] uppercase tracking-widest text-[10px] font-bold text-on-surface-variant text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-zinc-100">
+<tr class="hover:bg-zinc-50/50 transition-colors">
+<td class="px-6 py-5 text-sm font-bold">#ORD-2024-991</td>
+<td class="px-6 py-5">
+<div class="flex items-center space-x-3">
+<div class="w-8 h-8 rounded-full bg-primary/5 flex items-center justify-center text-primary font-bold text-[10px]">JD</div>
+<span class="text-sm font-medium text-on-surface">Julianne Deaton</span>
+</div>
+</td>
+<td class="px-6 py-5 text-sm text-on-surface-variant">Silk Evening Gown</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-red-100 text-red-700">Processing</span>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="material-symbols-outlined text-zinc-400 hover:text-primary transition-colors" data-icon="more_horiz">more_horiz</button>
+</td>
+</tr>
+<tr class="hover:bg-zinc-50/50 transition-colors">
+<td class="px-6 py-5 text-sm font-bold">#ORD-2024-988</td>
+<td class="px-6 py-5">
+<div class="flex items-center space-x-3">
+<img alt="Client Profile" class="w-8 h-8 rounded-full object-cover" data-alt="headshot of a stylish man with beard smiling in studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTcafeooRDw0kOm_Md8DKwzn-uDwcTe6y3yf0109dyDxM2qpRYRTZDjIX6126I21nDYLymCuhqTfTf1obaHNvSsEOxmZHJjnTaJORM1jIpelgqkXUgjTvplqLG9A2xLnhh9K-Vub9o2h7Z8nJKboszoi7TBalfXZ3dFHgdk3mW3j2IYuXxcaP--5bb081LmprF7Nc00i8vlcqpv7ICo7Le9spCih6zlj8FT3C2ir9xqzQHXRR9GvRvUIRJkEGk5IQcF4alP9JAQtw"/>
+<span class="text-sm font-medium text-on-surface">Marcus Chen</span>
+</div>
+</td>
+<td class="px-6 py-5 text-sm text-on-surface-variant">Tweed Three-Piece</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-zinc-100 text-zinc-500">Pending</span>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="material-symbols-outlined text-zinc-400 hover:text-primary transition-colors" data-icon="more_horiz">more_horiz</button>
+</td>
+</tr>
+<tr class="hover:bg-zinc-50/50 transition-colors">
+<td class="px-6 py-5 text-sm font-bold">#ORD-2024-985</td>
+<td class="px-6 py-5">
+<div class="flex items-center space-x-3">
+<div class="w-8 h-8 rounded-full bg-primary/5 flex items-center justify-center text-primary font-bold text-[10px]">EW</div>
+<span class="text-sm font-medium text-on-surface">Elena Wright</span>
+</div>
+</td>
+<td class="px-6 py-5 text-sm text-on-surface-variant">Custom Blazer</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-100 text-emerald-700">Completed</span>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="material-symbols-outlined text-zinc-400 hover:text-primary transition-colors" data-icon="more_horiz">more_horiz</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Mobile Card-based Table View -->
+<div class="md:hidden space-y-4">
+<!-- Card 1 -->
+<div class="bg-white p-4 rounded-2xl shadow-sm border border-zinc-100">
+<div class="flex justify-between items-start mb-3">
+<span class="text-xs font-bold text-primary">#ORD-2024-991</span>
+<span class="px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-wider bg-red-100 text-red-700">Processing</span>
+</div>
+<div class="flex items-center space-x-3 mb-4">
+<div class="w-10 h-10 rounded-full bg-primary/5 flex items-center justify-center text-primary font-bold text-xs">JD</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Julianne Deaton</p>
+<p class="text-xs text-on-surface-variant">Silk Evening Gown</p>
+</div>
+</div>
+<button class="w-full py-2 bg-zinc-50 text-zinc-600 rounded-lg text-xs font-bold flex items-center justify-center space-x-2">
+<span>View Details</span>
+<span class="material-symbols-outlined text-sm">open_in_new</span>
+</button>
+</div>
+<!-- Card 2 -->
+<div class="bg-white p-4 rounded-2xl shadow-sm border border-zinc-100">
+<div class="flex justify-between items-start mb-3">
+<span class="text-xs font-bold text-primary">#ORD-2024-988</span>
+<span class="px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-wider bg-zinc-100 text-zinc-500">Pending</span>
+</div>
+<div class="flex items-center space-x-3 mb-4">
+<img alt="Client Profile" class="w-10 h-10 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTcafeooRDw0kOm_Md8DKwzn-uDwcTe6y3yf0109dyDxM2qpRYRTZDjIX6126I21nDYLymCuhqTfTf1obaHNvSsEOxmZHJjnTaJORM1jIpelgqkXUgjTvplqLG9A2xLnhh9K-Vub9o2h7Z8nJKboszoi7TBalfXZ3dFHgdk3mW3j2IYuXxcaP--5bb081LmprF7Nc00i8vlcqpv7ICo7Le9spCih6zlj8FT3C2ir9xqzQHXRR9GvRvUIRJkEGk5IQcF4alP9JAQtw"/>
+<div>
+<p class="text-sm font-bold text-on-surface">Marcus Chen</p>
+<p class="text-xs text-on-surface-variant">Tweed Three-Piece</p>
+</div>
+</div>
+<button class="w-full py-2 bg-zinc-50 text-zinc-600 rounded-lg text-xs font-bold flex items-center justify-center space-x-2">
+<span>View Details</span>
+<span class="material-symbols-outlined text-sm">open_in_new</span>
+</button>
+</div>
+<!-- Card 3 -->
+<div class="bg-white p-4 rounded-2xl shadow-sm border border-zinc-100">
+<div class="flex justify-between items-start mb-3">
+<span class="text-xs font-bold text-primary">#ORD-2024-985</span>
+<span class="px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-wider bg-emerald-100 text-emerald-700">Completed</span>
+</div>
+<div class="flex items-center space-x-3 mb-4">
+<div class="w-10 h-10 rounded-full bg-primary/5 flex items-center justify-center text-primary font-bold text-xs">EW</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Elena Wright</p>
+<p class="text-xs text-on-surface-variant">Custom Blazer</p>
+</div>
+</div>
+<button class="w-full py-2 bg-zinc-50 text-zinc-600 rounded-lg text-xs font-bold flex items-center justify-center space-x-2">
+<span>View Details</span>
+<span class="material-symbols-outlined text-sm">open_in_new</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Secondary Panel: Fabrication Queue & Capacity -->
+<div class="w-full lg:w-80 space-y-6 md:space-y-8">
+<div class="bg-surface-container-low p-6 rounded-2xl">
+<h3 class="font-['Manrope'] uppercase tracking-widest text-xs font-bold text-on-surface mb-6">Inventory Alerts</h3>
+<div class="space-y-4">
+<div class="flex items-center space-x-4">
+<div class="w-12 h-12 rounded-xl overflow-hidden flex-shrink-0">
+<img alt="Fabric swatch" class="w-full h-full object-cover" data-alt="macro close-up of textured red Italian wool fabric with fine weave pattern" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtEFAPeozkhZsrPQKyx2tw_oBqWk3dV41cPYh6C1wPIChmhhiqfM54Hw0_wZoHYGzLb0XwQqqvCBSPZxgXeI4hbO1CrCvFit7KluQBmzaR05Y79k87cIrITK0grpKrzMs_CXTA_88LKG8BbGx76W1G12e1gtkTDF-wzrOweDKSO2TFH6ERHST5N5e9PHtvAXN41qfdzkrOoH6_A9P5tMXHJ-RmZzFM-Auo8wSZogrSUmuC8V8zBf10JDLVQ7D90caevnA_ykXUym0"/>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-xs font-bold text-on-surface truncate">Italian Merino Wool</p>
+<p class="text-[10px] text-red-700 font-black uppercase tracking-tighter">Low Stock: 4m</p>
+</div>
+<span class="material-symbols-outlined text-zinc-400 text-sm" data-icon="arrow_forward_ios">arrow_forward_ios</span>
+</div>
+<div class="flex items-center space-x-4">
+<div class="w-12 h-12 rounded-xl overflow-hidden flex-shrink-0">
+<img alt="Fabric swatch" class="w-full h-full object-cover" data-alt="overhead shot of premium white cotton textile with soft natural lighting and subtle shadows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRDd4IwgkJpIuLfDMNzBu8uAbEn2ukJgRFzKrVzKpaRx63mlgEo0iQ9Pbwf5Xl6pxHG87zVOdeQVguoA2dqE7QQYFeX-J6OWIDLD9Z2-uYTpiJVPblCAiXIc4tAq4DAJuGrCCU4vUG9ts43MxE__HhauxiWDc-gosE6mlhcXLOTtNd01qtFBKii84yTvy2MCkImUuRN1hMN7IF-QkP2NQ-vqAfJfrUEPtZCXwaxrN_YrOK9jwDJEgTGmXhpI6zsIkDEgzY7qJJOMs"/>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-xs font-bold text-on-surface truncate">Organic Cotton Bolt</p>
+<p class="text-[10px] text-emerald-600 font-black uppercase tracking-tighter">Stocked: 85m</p>
+</div>
+<span class="material-symbols-outlined text-zinc-400 text-sm" data-icon="arrow_forward_ios">arrow_forward_ios</span>
+</div>
+</div>
+<button class="w-full mt-6 py-3 bg-white border border-zinc-200 text-zinc-600 rounded-xl text-xs font-bold hover:bg-zinc-50 transition-colors">Restock Materials</button>
+</div>
+<div class="bg-primary p-6 rounded-2xl text-on-primary shadow-lg shadow-primary/20">
+<div class="flex justify-between items-start mb-6">
+<span class="material-symbols-outlined text-3xl" data-icon="bolt">bolt</span>
+<span class="text-[10px] font-black uppercase tracking-widest bg-white/20 px-2 py-1 rounded">System Health</span>
+</div>
+<h4 class="text-lg font-bold mb-2">Production Capacity</h4>
+<p class="text-xs text-on-primary/80 leading-relaxed mb-6">Current workshop load is at 84%. Optimize schedule to maintain delivery dates.</p>
+<div class="w-full bg-white/20 h-1.5 rounded-full overflow-hidden">
+<div class="bg-white h-full" style="width: 84%;"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer (Shared Component) -->
+<footer class="w-full py-12 px-8 bg-zinc-50 border-t-0 mt-auto">
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-12 max-w-screen-2xl mx-auto">
+<div class="col-span-1 sm:col-span-2 md:col-span-1">
+<h3 class="text-lg font-bold text-zinc-900 mb-4 tracking-tighter">Atelier Konveksi</h3>
+<p class="font-['Plus_Jakarta_Sans'] text-sm text-zinc-500">© 2024 Modern Atelier Konveksi. Precision in every stitch.</p>
+</div>
+<div class="col-span-1">
+<h4 class="font-['Manrope'] uppercase tracking-widest text-[10px] font-bold text-zinc-400 mb-6">Operations</h4>
+<ul class="space-y-4 font-['Plus_Jakarta_Sans'] text-sm text-zinc-500">
+<li><a class="hover:text-zinc-900 transition-colors" href="#">Fabric Guide</a></li>
+<li><a class="hover:text-zinc-900 transition-colors" href="#">Wholesale</a></li>
+<li><a class="hover:text-zinc-900 transition-colors" href="#">Sustainability</a></li>
+</ul>
+</div>
+<div class="col-span-1">
+<h4 class="font-['Manrope'] uppercase tracking-widest text-[10px] font-bold text-zinc-400 mb-6">Legal</h4>
+<ul class="space-y-4 font-['Plus_Jakarta_Sans'] text-sm text-zinc-500">
+<li><a class="hover:text-zinc-900 transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="hover:text-zinc-900 transition-colors" href="#">Terms of Service</a></li>
+</ul>
+</div>
+<div class="col-span-1">
+<h4 class="font-['Manrope'] uppercase tracking-widest text-[10px] font-bold text-zinc-400 mb-6">Contact</h4>
+<p class="text-sm text-zinc-500 leading-relaxed">Studio 4B, Artisan Row<br/>Florence, Italy</p>
+</div>
+</div>
+</footer>
+</main>
+<script>
+    function toggleMobileMenu() {
+        const menu = document.getElementById('mobile-menu');
+        const overlay = document.getElementById('menu-overlay');
+        
+        if (menu.classList.contains('hidden-menu')) {
+            menu.classList.remove('hidden-menu');
+            menu.classList.remove('hidden');
+            overlay.classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        } else {
+            menu.classList.add('hidden-menu');
+            overlay.classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+            // Wait for transition before hiding if needed
+            setTimeout(() => {
+                if(window.innerWidth < 768) menu.classList.add('hidden');
+            }, 300);
+        }
+    }
+
+    // Handle initial state and resizing
+    window.addEventListener('resize', () => {
+        const menu = document.getElementById('mobile-menu');
+        if (window.innerWidth >= 768) {
+            menu.classList.remove('hidden-menu');
+            menu.classList.remove('hidden');
+            document.getElementById('menu-overlay').classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+        } else {
+            menu.classList.add('hidden-menu');
+            menu.classList.add('hidden');
+        }
+    });
+
+    // Ensure initial mobile hidden state
+    if (window.innerWidth < 768) {
+        document.getElementById('mobile-menu').classList.add('hidden');
+    }
+</script>
+</body></html>

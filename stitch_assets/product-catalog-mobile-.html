@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Product Catalog | Atelier Konveksi</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&amp;family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "inverse-on-surface": "#f1f1f1",
+              "on-tertiary-fixed-variant": "#004d65",
+              "error": "#ba1a1a",
+              "on-error": "#ffffff",
+              "outline-variant": "#e4beba",
+              "on-surface": "#1a1c1c",
+              "surface-variant": "#e2e2e2",
+              "background": "#f9f9f9",
+              "surface-container-lowest": "#ffffff",
+              "surface-container-high": "#e8e8e8",
+              "secondary-fixed-dim": "#ffb3ac",
+              "tertiary-fixed-dim": "#7bd1f8",
+              "secondary-container": "#fd867d",
+              "surface-dim": "#dadada",
+              "on-primary-fixed": "#410003",
+              "inverse-primary": "#ffb3ac",
+              "error-container": "#ffdad6",
+              "on-primary-fixed-variant": "#930010",
+              "on-secondary-fixed-variant": "#802824",
+              "tertiary": "#005f7b",
+              "primary": "#af101a",
+              "on-secondary-container": "#741e1c",
+              "inverse-surface": "#2f3131",
+              "primary-fixed": "#ffdad6",
+              "on-background": "#1a1c1c",
+              "on-tertiary": "#ffffff",
+              "on-primary-container": "#fff2f0",
+              "tertiary-container": "#00799c",
+              "on-primary": "#ffffff",
+              "surface-bright": "#f9f9f9",
+              "on-secondary-fixed": "#410003",
+              "surface": "#f9f9f9",
+              "primary-container": "#d32f2f",
+              "surface-tint": "#ba1a20",
+              "on-surface-variant": "#5b403d",
+              "primary-fixed-dim": "#ffb3ac",
+              "on-tertiary-container": "#e9f7ff",
+              "on-tertiary-fixed": "#001f2a",
+              "secondary": "#9f3f39",
+              "on-secondary": "#ffffff",
+              "outline": "#8f6f6c",
+              "on-error-container": "#93000a",
+              "surface-container-highest": "#e2e2e2",
+              "surface-container-low": "#f3f3f3",
+              "surface-container": "#eeeeee",
+              "tertiary-fixed": "#bee9ff",
+              "secondary-fixed": "#ffdad6"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Plus Jakarta Sans"],
+              "label": ["Plus Jakarta Sans"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #ffffff; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .editorial-shadow { box-shadow: 0 20px 40px rgba(26, 28, 28, 0.04); }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-white text-on-surface antialiased">
+<!-- Top Navigation Shell -->
+<header class="bg-white/80 dark:bg-zinc-950/80 backdrop-blur-md top-0 sticky z-50 shadow-[0_20px_40px_rgba(26,28,28,0.04)]">
+<nav class="flex justify-between items-center w-full px-4 md:px-8 py-4 max-w-screen-2xl mx-auto">
+<div class="text-xl md:text-2xl font-black text-zinc-900 dark:text-zinc-50 tracking-tighter font-headline">
+                Atelier Konveksi
+            </div>
+<!-- Desktop Links -->
+<div class="hidden md:flex items-center gap-8">
+<a class="text-red-700 dark:text-red-500 font-bold border-b-2 border-red-700 pb-1 font-headline" href="#">Catalog</a>
+<a class="text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors font-headline" href="#">Process</a>
+<a class="text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors font-headline" href="#">Materials</a>
+<a class="text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors font-headline" href="#">Showcase</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="bg-primary text-on-primary px-4 md:px-6 py-2 md:py-2.5 rounded-xl font-bold hover:scale-[1.02] transition-transform duration-200 active:scale-95 text-sm md:text-base">
+                    Order Now
+                </button>
+</div>
+</nav>
+</header>
+<main class="max-w-screen-2xl mx-auto px-4 md:px-8 py-8 md:py-12">
+<!-- Header & Top Filter Area -->
+<section class="mb-12 md:mb-16">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 md:gap-8">
+<div class="max-w-2xl">
+<span class="text-primary font-bold tracking-[0.2em] uppercase text-[10px] md:text-xs mb-3 md:mb-4 block">Premium Collections</span>
+<h1 class="text-4xl md:text-6xl font-headline font-extrabold tracking-tighter text-on-surface leading-tight">
+                        Precision in <span class="text-primary">Every Stitch.</span>
+</h1>
+</div>
+<!-- Search -->
+<div class="flex items-center gap-4 w-full md:w-auto">
+<div class="relative flex-grow md:w-80">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container-high border-none rounded-2xl py-3.5 pl-12 pr-4 focus:ring-2 focus:ring-primary/20 focus:bg-white transition-all text-sm" placeholder="Search our archives..." type="text"/>
+</div>
+<!-- Mobile Filter Trigger (Hidden on Desktop) -->
+<button class="md:hidden flex items-center justify-center p-3.5 bg-surface-container-high rounded-2xl text-on-surface-variant">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+</div>
+</div>
+<!-- Horizontal Category Quick Filters -->
+<div class="flex gap-3 mt-8 overflow-x-auto pb-4 no-scrollbar -mx-4 px-4 md:mx-0 md:px-0">
+<button class="px-5 md:px-6 py-2 bg-on-surface text-white rounded-full text-xs md:text-sm font-semibold whitespace-nowrap">All Collections</button>
+<button class="px-5 md:px-6 py-2 bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high rounded-full text-xs md:text-sm font-semibold transition-colors whitespace-nowrap">Corporate Wear</button>
+<button class="px-5 md:px-6 py-2 bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high rounded-full text-xs md:text-sm font-semibold transition-colors whitespace-nowrap">High-End Outerwear</button>
+<button class="px-5 md:px-6 py-2 bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high rounded-full text-xs md:text-sm font-semibold transition-colors whitespace-nowrap">Bespoke Uniforms</button>
+<button class="px-5 md:px-6 py-2 bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high rounded-full text-xs md:text-sm font-semibold transition-colors whitespace-nowrap">Sustainable Linens</button>
+</div>
+</section>
+<!-- Main Grid Layout -->
+<div class="flex flex-col md:flex-row gap-8 md:gap-12">
+<!-- Minimalist Sidebar Filters -->
+<aside class="hidden md:block w-64 flex-shrink-0 space-y-10">
+<div>
+<h3 class="font-headline font-bold text-lg mb-6">Refine Selection</h3>
+<div class="space-y-6">
+<!-- Filter Group -->
+<div class="space-y-4">
+<span class="block text-[10px] font-bold uppercase tracking-widest text-on-surface-variant opacity-60">Material Grade</span>
+<div class="space-y-3">
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="rounded text-primary focus:ring-primary border-outline-variant" type="checkbox"/>
+<span class="text-sm text-on-surface-variant group-hover:text-on-surface transition-colors">Italian Silk Blend</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="rounded text-primary focus:ring-primary border-outline-variant" type="checkbox"/>
+<span class="text-sm text-on-surface-variant group-hover:text-on-surface transition-colors">Premium Egyptian Cotton</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="rounded text-primary focus:ring-primary border-outline-variant" type="checkbox"/>
+<span class="text-sm text-on-surface-variant group-hover:text-on-surface transition-colors">Recycled Polyester</span>
+</label>
+</div>
+</div>
+<!-- Filter Group -->
+<div class="space-y-4 pt-6">
+<span class="block text-[10px] font-bold uppercase tracking-widest text-on-surface-variant opacity-60">Production Time</span>
+<div class="space-y-3">
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="text-primary focus:ring-primary border-outline-variant" name="lead" type="radio"/>
+<span class="text-sm text-on-surface-variant group-hover:text-on-surface transition-colors">Express (7 Days)</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="text-primary focus:ring-primary border-outline-variant" name="lead" type="radio"/>
+<span class="text-sm text-on-surface-variant group-hover:text-on-surface transition-colors">Standard (14-21 Days)</span>
+</label>
+</div>
+</div>
+<!-- Color Selector -->
+<div class="space-y-4 pt-6">
+<span class="block text-[10px] font-bold uppercase tracking-widest text-on-surface-variant opacity-60">Brand Palette</span>
+<div class="flex flex-wrap gap-2">
+<button class="w-8 h-8 rounded-full bg-zinc-900 border-2 border-white ring-1 ring-zinc-200"></button>
+<button class="w-8 h-8 rounded-full bg-primary border-2 border-white ring-1 ring-zinc-200"></button>
+<button class="w-8 h-8 rounded-full bg-zinc-100 border-2 border-white ring-1 ring-zinc-200"></button>
+<button class="w-8 h-8 rounded-full bg-amber-900 border-2 border-white ring-1 ring-zinc-200"></button>
+<button class="w-8 h-8 rounded-full bg-blue-900 border-2 border-white ring-1 ring-zinc-200"></button>
+</div>
+</div>
+</div>
+</div>
+<!-- Promo Card in Sidebar -->
+<div class="bg-surface-container-low p-6 rounded-2xl">
+<p class="text-xs font-bold text-primary uppercase tracking-widest mb-2">Exclusive Offer</p>
+<h4 class="font-headline font-bold text-lg leading-tight mb-4">Bulk Orders over 500 units.</h4>
+<p class="text-sm text-on-surface-variant mb-6 leading-relaxed">Unlock dedicated account management and custom pattern making.</p>
+<a class="inline-block text-on-surface font-bold text-sm border-b-2 border-primary pb-0.5" href="#">Contact Wholesale</a>
+</div>
+</aside>
+<!-- Product Grid -->
+<div class="flex-grow">
+<div class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8">
+<!-- Product Card 1 -->
+<div class="group bg-white rounded-2xl overflow-hidden editorial-shadow transition-all duration-300 md:hover:-translate-y-2 border border-transparent md:hover:border-primary/20">
+<div class="aspect-[4/5] relative overflow-hidden bg-surface-container-low">
+<img alt="" class="w-full h-full object-cover transition-transform duration-700 md:group-hover:scale-110" data-alt="close up of premium tailored white shirt with crisp collar on a minimalist grey background soft studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNut2b7t2vgesxTlu8lDNIAl4e3Ct3xfn62We1PlooUcg6r61XFtMkF3s8YspXVlFzK71ZJcM6O9tCeqB7r2V-nNag6hHe0KTkNIp15x8KwAHF279nZaWIQVo6hiqu0fr3TNv6OX4-P7DJVEBNFVb6xxUbMziiOa9sPBaX67QUax9jdQly6eb3pymMYyr9K26gJ6LDQKgfVFU34EoVKjVX_3IFsAmwGgB7Xt77RsH0u0dTyhSMmVEYvF_6zkcxx-hiSsE8wpslb9E"/>
+<div class="absolute top-2 left-2 md:top-4 md:left-4">
+<span class="bg-white/90 backdrop-blur-md px-2 md:px-3 py-0.5 md:py-1 text-[8px] md:text-[10px] font-black uppercase tracking-widest rounded-full shadow-sm">Bestseller</span>
+</div>
+</div>
+<div class="p-3 md:p-6">
+<p class="text-[8px] md:text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant/60 mb-0.5 md:mb-1">Essential Layer</p>
+<h3 class="font-headline font-bold text-sm md:text-xl text-on-surface mb-1 md:mb-2 md:group-hover:text-primary transition-colors line-clamp-1">The Signature Oxford</h3>
+<div class="flex justify-between items-end">
+<div class="space-y-0.5">
+<p class="text-[10px] md:text-sm text-on-surface-variant">Min. 24 Units</p>
+<p class="text-sm md:text-lg font-extrabold text-on-surface">$42.50 <span class="text-[10px] md:text-xs font-normal text-on-surface-variant">/unit</span></p>
+</div>
+<button class="w-8 h-8 md:w-10 md:h-10 rounded-lg md:rounded-xl bg-surface-container-high md:group-hover:bg-primary md:group-hover:text-white flex items-center justify-center transition-all">
+<span class="material-symbols-outlined text-base md:text-xl">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="group bg-white rounded-2xl overflow-hidden editorial-shadow transition-all duration-300 md:hover:-translate-y-2 border border-transparent md:hover:border-primary/20">
+<div class="aspect-[4/5] relative overflow-hidden bg-surface-container-low">
+<img alt="" class="w-full h-full object-cover transition-transform duration-700 md:group-hover:scale-110" data-alt="luxury dark navy blazer jacket displayed on a high end mannequin dramatic lighting shadows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUE8iOTK-KXwx_u3onlH1oMAtUBOpPllFLmxfof-_YAzQxNWPodiyx-mTOZO6MyIBkQP34R9L1wora9pvFVD3qZgbVVUjU9ISI9I8CzUolwP5s1Xgav5JyCkpwMLdiGTBiR214584LajwLhTY4bjK7edkHTXZaxJB7YPYwV4GsNIzy5mvdo7J5p20u-DuKebPL1SVGFB5k27cWSqTo2BWNlp23zp8F3_cn2C4F_78zntS0vj1-YxEhCGlLY5zyBwLc-4MEnb2YE9U"/>
+</div>
+<div class="p-3 md:p-6">
+<p class="text-[8px] md:text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant/60 mb-0.5 md:mb-1">Corporate Outerwear</p>
+<h3 class="font-headline font-bold text-sm md:text-xl text-on-surface mb-1 md:mb-2 md:group-hover:text-primary transition-colors line-clamp-1">Executive Wool Blazer</h3>
+<div class="flex justify-between items-end">
+<div class="space-y-0.5">
+<p class="text-[10px] md:text-sm text-on-surface-variant">Min. 12 Units</p>
+<p class="text-sm md:text-lg font-extrabold text-on-surface">$185.00 <span class="text-[10px] md:text-xs font-normal text-on-surface-variant">/unit</span></p>
+</div>
+<button class="w-8 h-8 md:w-10 md:h-10 rounded-lg md:rounded-xl bg-surface-container-high md:group-hover:bg-primary md:group-hover:text-white flex items-center justify-center transition-all">
+<span class="material-symbols-outlined text-base md:text-xl">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="group bg-white rounded-2xl overflow-hidden editorial-shadow transition-all duration-300 md:hover:-translate-y-2 border border-transparent md:hover:border-primary/20">
+<div class="aspect-[4/5] relative overflow-hidden bg-surface-container-low">
+<img alt="" class="w-full h-full object-cover transition-transform duration-700 md:group-hover:scale-110" data-alt="stack of colorful high quality cotton t-shirts neatly folded displaying vibrant textile textures" src="https://lh3.googleusercontent.com/aida-public/AB6AXuClHLT1tW_61XxKT0_vAOtbTX3I7fvRxVkOxfWJmvNyuAMd415iPHkSOt0672OOoBPdCOXcD_FhfklRdmbtGeRAhHh3VaKUbHA8Inx56GK38CYLsS3kp4xXQqPE2uqCpBnTpvZFDQExkUDnmuAcYwov5A4hq4uVuO5VZmEzvPRyLGQEjJ1prNvL19Ck4fu0mRKRHT2ubDfAStb2h94aL0799HO8to-uiqfB8ySqn0aw7D6as36P_Wal612OvZYAOgEvWfXIXRtMYdQ"/>
+<div class="absolute top-2 left-2 md:top-4 md:left-4">
+<span class="bg-primary text-white px-2 md:px-3 py-0.5 md:py-1 text-[8px] md:text-[10px] font-black uppercase tracking-widest rounded-full shadow-sm">Eco-Conscious</span>
+</div>
+</div>
+<div class="p-3 md:p-6">
+<p class="text-[8px] md:text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant/60 mb-0.5 md:mb-1">Sustainable Basics</p>
+<h3 class="font-headline font-bold text-sm md:text-xl text-on-surface mb-1 md:mb-2 md:group-hover:text-primary transition-colors line-clamp-1">Organic Heavyweight Tee</h3>
+<div class="flex justify-between items-end">
+<div class="space-y-0.5">
+<p class="text-[10px] md:text-sm text-on-surface-variant">Min. 50 Units</p>
+<p class="text-sm md:text-lg font-extrabold text-on-surface">$18.20 <span class="text-[10px] md:text-xs font-normal text-on-surface-variant">/unit</span></p>
+</div>
+<button class="w-8 h-8 md:w-10 md:h-10 rounded-lg md:rounded-xl bg-surface-container-high md:group-hover:bg-primary md:group-hover:text-white flex items-center justify-center transition-all">
+<span class="material-symbols-outlined text-base md:text-xl">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="group bg-white rounded-2xl overflow-hidden editorial-shadow transition-all duration-300 md:hover:-translate-y-2 border border-transparent md:hover:border-primary/20">
+<div class="aspect-[4/5] relative overflow-hidden bg-surface-container-low">
+<img alt="" class="w-full h-full object-cover transition-transform duration-700 md:group-hover:scale-110" data-alt="stylish technical rain jacket with waterproof zipper details minimal modern aesthetic studio setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLum0jv1IpcdqV0FdCGVa_kTUIQZcVK_AiK-Z1EYMabyvHahGOyQY7H5Ovdrw5fOGJfOEqOvcZ6JSsmw39GZaNGioXgCU43EUCX27uA_gVUHIrLiinHpBJK1gafo164pp3CXAZh_h0GGkSM8X_DkouSR047ujCDZ6o3xQLH0k0_hsmJQCff_gawlwIE9mU_W9YqMbqQt5outxyTEw8gXsDXeDpv7dwlqvZv6NSAu2W2sHgvr0YNmenKTF090SpHKo-CBzkjgRp4zs"/>
+</div>
+<div class="p-3 md:p-6">
+<p class="text-[8px] md:text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant/60 mb-0.5 md:mb-1">Active Tech</p>
+<h3 class="font-headline font-bold text-sm md:text-xl text-on-surface mb-1 md:mb-2 md:group-hover:text-primary transition-colors line-clamp-1">Vanguard Field Jacket</h3>
+<div class="flex justify-between items-end">
+<div class="space-y-0.5">
+<p class="text-[10px] md:text-sm text-on-surface-variant">Min. 24 Units</p>
+<p class="text-sm md:text-lg font-extrabold text-on-surface">$95.00 <span class="text-[10px] md:text-xs font-normal text-on-surface-variant">/unit</span></p>
+</div>
+<button class="w-8 h-8 md:w-10 md:h-10 rounded-lg md:rounded-xl bg-surface-container-high md:group-hover:bg-primary md:group-hover:text-white flex items-center justify-center transition-all">
+<span class="material-symbols-outlined text-base md:text-xl">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 5 -->
+<div class="group bg-white rounded-2xl overflow-hidden editorial-shadow transition-all duration-300 md:hover:-translate-y-2 border border-transparent md:hover:border-primary/20">
+<div class="aspect-[4/5] relative overflow-hidden bg-surface-container-low">
+<img alt="" class="w-full h-full object-cover transition-transform duration-700 md:group-hover:scale-110" data-alt="folded dark chinos pants on a clean wood surface focused on stitching detail and fabric quality" src="https://lh3.googleusercontent.com/aida-public/AB6AXuANBeTnh0QB7cwXH4zZgWSUcO3CxcJtg9u-kTDM-BuzkhdJL-6RLNhv_saaEFOPehN424l4QEelZ0hioDFLtj_-u0gOfh7bwYM76HT540c9wdoKJM96UYEt9GzYFASulEiZXias3ouKsWOjdelePs7ioJRrxay9nPU-2K8C3o7IMpgS9lIZGFS-iLCzU_Vd1hIGxV5ExahIg115wnjADlyIQZ0nY0mQQ-9cgtH5XaApi66Ar1RPgIYXyumJ_KPkafFlw6wuqXLf-tc"/>
+</div>
+<div class="p-3 md:p-6">
+<p class="text-[8px] md:text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant/60 mb-0.5 md:mb-1">Modern Tailoring</p>
+<h3 class="font-headline font-bold text-sm md:text-xl text-on-surface mb-1 md:mb-2 md:group-hover:text-primary transition-colors line-clamp-1">Precision Chino Trouser</h3>
+<div class="flex justify-between items-end">
+<div class="space-y-0.5">
+<p class="text-[10px] md:text-sm text-on-surface-variant">Min. 30 Units</p>
+<p class="text-sm md:text-lg font-extrabold text-on-surface">$54.00 <span class="text-[10px] md:text-xs font-normal text-on-surface-variant">/unit</span></p>
+</div>
+<button class="w-8 h-8 md:w-10 md:h-10 rounded-lg md:rounded-xl bg-surface-container-high md:group-hover:bg-primary md:group-hover:text-white flex items-center justify-center transition-all">
+<span class="material-symbols-outlined text-base md:text-xl">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 6 -->
+<div class="group bg-white rounded-2xl overflow-hidden editorial-shadow transition-all duration-300 md:hover:-translate-y-2 border border-transparent md:hover:border-primary/20">
+<div class="aspect-[4/5] relative overflow-hidden bg-surface-container-low">
+<img alt="" class="w-full h-full object-cover transition-transform duration-700 md:group-hover:scale-110" data-alt="close up of premium raw denim fabric texture with orange stitching details" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAm6UOPrK1qa1w85Cjm6yW6IMNteNB2hh5MyilQf4DyGKVse8dVup2RafCmrTfp9ktGwZa4-KzIZ7iORIJrthmA9-gUNCKoZcrbjgjXsepp0zmp17hRVa2m8-FmJ8QC766qkGZwIbDVh6oghUsl8JLrIs4SZ-T7iB1g34Ulxnxvp4pl2E8DRstXJvbRt0CndC8OkPCwRRPW4oP3-lcvSr5Ier28mIag2upCObkqc4Oqg2zzWcarFWcLrUAs6MOcpNy2KBw2qI3Nzts"/>
+<div class="absolute top-2 left-2 md:top-4 md:left-4">
+<span class="bg-zinc-900 text-white px-2 md:px-3 py-0.5 md:py-1 text-[8px] md:text-[10px] font-black uppercase tracking-widest rounded-full shadow-sm">New Arrival</span>
+</div>
+</div>
+<div class="p-3 md:p-6">
+<p class="text-[8px] md:text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant/60 mb-0.5 md:mb-1">Industrial Heritage</p>
+<h3 class="font-headline font-bold text-sm md:text-xl text-on-surface mb-1 md:mb-2 md:group-hover:text-primary transition-colors line-clamp-1">Selvedge Denim Uniform</h3>
+<div class="flex justify-between items-end">
+<div class="space-y-0.5">
+<p class="text-[10px] md:text-sm text-on-surface-variant">Min. 20 Units</p>
+<p class="text-sm md:text-lg font-extrabold text-on-surface">$112.00 <span class="text-[10px] md:text-xs font-normal text-on-surface-variant">/unit</span></p>
+</div>
+<button class="w-8 h-8 md:w-10 md:h-10 rounded-lg md:rounded-xl bg-surface-container-high md:group-hover:bg-primary md:group-hover:text-white flex items-center justify-center transition-all">
+<span class="material-symbols-outlined text-base md:text-xl">add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Pagination -->
+<div class="mt-12 md:mt-16 flex items-center justify-center gap-1.5 md:gap-2">
+<button class="w-9 h-9 md:w-10 md:h-10 rounded-lg md:rounded-xl flex items-center justify-center border border-outline-variant hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-xl">chevron_left</span>
+</button>
+<button class="w-9 h-9 md:w-10 md:h-10 rounded-lg md:rounded-xl flex items-center justify-center bg-primary text-white font-bold text-sm">1</button>
+<button class="w-9 h-9 md:w-10 md:h-10 rounded-lg md:rounded-xl flex items-center justify-center border border-transparent hover:bg-surface-container-low transition-colors text-on-surface-variant text-sm">2</button>
+<button class="w-9 h-9 md:w-10 md:h-10 rounded-lg md:rounded-xl flex items-center justify-center border border-transparent hover:bg-surface-container-low transition-colors text-on-surface-variant text-sm">3</button>
+<span class="px-1 md:px-2 text-on-surface-variant text-sm">...</span>
+<button class="w-9 h-9 md:w-10 md:h-10 rounded-lg md:rounded-xl flex items-center justify-center border border-transparent hover:bg-surface-container-low transition-colors text-on-surface-variant text-sm">12</button>
+<button class="w-9 h-9 md:w-10 md:h-10 rounded-lg md:rounded-xl flex items-center justify-center border border-outline-variant hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-xl">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer Shell -->
+<footer class="bg-zinc-50 dark:bg-zinc-950 full-width py-12 px-4 md:px-8 border-t-0 tonal-shift-bg-zinc-100 mt-20">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-12 max-w-screen-2xl mx-auto">
+<div class="col-span-1 md:col-span-1">
+<div class="text-lg font-bold text-zinc-900 dark:text-zinc-50 mb-4 md:mb-6 font-headline">Atelier Konveksi</div>
+<p class="font-body text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed max-w-xs">Crafting identity through premium textiles and artisanal manufacturing for modern global brands.</p>
+</div>
+<div class="flex flex-col gap-3 md:gap-4">
+<span class="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-400">Quick Navigation</span>
+<a class="text-sm text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors" href="#">Fabric Guide</a>
+<a class="text-sm text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors" href="#">Sustainability</a>
+<a class="text-sm text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors" href="#">Wholesale</a>
+</div>
+<div class="flex flex-col gap-3 md:gap-4">
+<span class="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-400">Legal</span>
+<a class="text-sm text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors" href="#">Privacy Policy</a>
+<a class="text-sm text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors" href="#">Terms of Service</a>
+</div>
+<div class="flex flex-col gap-3 md:gap-4">
+<span class="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-400">Our Studio</span>
+<p class="text-sm text-zinc-500 dark:text-zinc-400">Central Manufacturing Hub<br/>Garment District, ST 10420</p>
+<div class="flex gap-4 mt-1">
+<span class="material-symbols-outlined text-zinc-400 hover:text-primary cursor-pointer transition-colors">language</span>
+<span class="material-symbols-outlined text-zinc-400 hover:text-primary cursor-pointer transition-colors">share</span>
+<span class="material-symbols-outlined text-zinc-400 hover:text-primary cursor-pointer transition-colors">mail</span>
+</div>
+</div>
+</div>
+<div class="max-w-screen-2xl mx-auto pt-8 md:pt-12 mt-8 md:mt-12 border-t border-zinc-200 dark:border-zinc-800 flex flex-col md:flex-row justify-between gap-4">
+<p class="font-body text-xs md:text-sm text-zinc-500 dark:text-zinc-400 text-center md:text-left">© 2024 Modern Atelier Konveksi. Precision in every stitch.</p>
+<p class="font-body text-xs md:text-sm text-zinc-400 text-center md:text-right">Crafted with Precision</p>
+</div>
+</footer>
+</body></html>

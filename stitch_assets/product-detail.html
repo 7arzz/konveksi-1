@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "inverse-on-surface": "#f1f1f1",
+              "on-tertiary-fixed-variant": "#004d65",
+              "error": "#ba1a1a",
+              "on-error": "#ffffff",
+              "outline-variant": "#e4beba",
+              "on-surface": "#1a1c1c",
+              "surface-variant": "#e2e2e2",
+              "background": "#f9f9f9",
+              "surface-container-lowest": "#ffffff",
+              "surface-container-high": "#e8e8e8",
+              "secondary-fixed-dim": "#ffb3ac",
+              "tertiary-fixed-dim": "#7bd1f8",
+              "secondary-container": "#fd867d",
+              "surface-dim": "#dadada",
+              "on-primary-fixed": "#410003",
+              "inverse-primary": "#ffb3ac",
+              "error-container": "#ffdad6",
+              "on-primary-fixed-variant": "#930010",
+              "on-secondary-fixed-variant": "#802824",
+              "tertiary": "#005f7b",
+              "primary": "#af101a",
+              "on-secondary-container": "#741e1c",
+              "inverse-surface": "#2f3131",
+              "primary-fixed": "#ffdad6",
+              "on-background": "#1a1c1c",
+              "on-tertiary": "#ffffff",
+              "on-primary-container": "#fff2f0",
+              "tertiary-container": "#00799c",
+              "on-primary": "#ffffff",
+              "surface-bright": "#f9f9f9",
+              "on-secondary-fixed": "#410003",
+              "surface": "#f9f9f9",
+              "primary-container": "#d32f2f",
+              "surface-tint": "#ba1a20",
+              "on-surface-variant": "#5b403d",
+              "primary-fixed-dim": "#ffb3ac",
+              "on-tertiary-container": "#e9f7ff",
+              "on-tertiary-fixed": "#001f2a",
+              "secondary": "#9f3f39",
+              "on-secondary": "#ffffff",
+              "outline": "#8f6f6c",
+              "on-error-container": "#93000a",
+              "surface-container-highest": "#e2e2e2",
+              "surface-container-low": "#f3f3f3",
+              "surface-container": "#eeeeee",
+              "tertiary-fixed": "#bee9ff",
+              "secondary-fixed": "#ffdad6"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Plus Jakarta Sans"],
+              "label": ["Plus Jakarta Sans"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #f9f9f9;
+            color: #1a1c1c;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .editorial-gradient {
+            background: linear-gradient(135deg, #af101a 0%, #d32f2f 100%);
+        }
+    </style>
+</head>
+<body class="selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopNavBar -->
+<nav class="bg-white/80 dark:bg-zinc-950/80 backdrop-blur-md docked full-width top-0 sticky z-50 shadow-[0_20px_40px_rgba(26,28,28,0.04)]">
+<div class="flex justify-between items-center w-full px-8 py-4 max-w-screen-2xl mx-auto">
+<div class="text-2xl font-black text-zinc-900 dark:text-zinc-50 tracking-tighter font-['Manrope']">
+                Atelier Konveksi
+            </div>
+<div class="hidden md:flex items-center space-x-10 font-['Manrope'] font-bold tracking-tight">
+<a class="text-red-700 dark:text-red-500 font-bold border-b-2 border-red-700 pb-1" href="#">Catalog</a>
+<a class="text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors" href="#">Process</a>
+<a class="text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors" href="#">Materials</a>
+<a class="text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors" href="#">Showcase</a>
+</div>
+<div class="flex items-center space-x-6">
+<div class="hidden lg:flex items-center bg-surface-container-high px-4 py-2 rounded-full">
+<span class="material-symbols-outlined text-on-surface-variant mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm font-body" placeholder="Search patterns..." type="text"/>
+</div>
+<button class="editorial-gradient text-on-primary px-6 py-2.5 rounded-xl font-bold font-headline hover:scale-[1.02] transition-transform duration-200 active:scale-95">
+                    Order Now
+                </button>
+</div>
+</div>
+</nav>
+<!-- Main Content: Product Detail -->
+<main class="max-w-screen-2xl mx-auto px-8 pt-12 pb-24">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
+<!-- Left Column: Imagery -->
+<div class="lg:col-span-7 space-y-8">
+<div class="relative aspect-[4/5] bg-surface-container rounded-2xl overflow-hidden shadow-[0_20px_40px_rgba(26,28,28,0.04)]">
+<img alt="Premium tailored shirt" class="w-full h-full object-cover" data-alt="Close-up of a high-end tailored white dress shirt with crisp collar and visible premium cotton texture in soft studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnqE-_dESxkYNMfQ83vr8T811xZVuCQsQqOzmYDUAXXZ069x1ctwsG-nL2-7CX-ETVVHIFS6jvO_pKxOlOKblCvpV3RJfN_SiB_4g-EKd_pRwxKUc_qShBlYITTmMFWhgvLLVrVr5Jy_1rscI7NHwDxcwLx2Jpm5xoYS9Ho60EC0XZbYRPhzspXaUkzM2XwTPqoBfGUTj16Dyq-A3NwluS6Ye-jjh_8fF425mr4UKV-emBSMadyrPxd_q_JbSqBb_yR9E4yIVMtu8"/>
+<div class="absolute top-6 left-6">
+<span class="bg-white/90 backdrop-blur px-4 py-1.5 rounded-full text-[10px] font-bold tracking-[0.1em] uppercase text-primary font-label">
+                            Limited Run
+                        </span>
+</div>
+</div>
+<!-- Thumbnails / Details -->
+<div class="grid grid-cols-4 gap-4">
+<div class="aspect-square rounded-xl overflow-hidden bg-surface-container-low cursor-pointer hover:ring-2 ring-primary transition-all">
+<img alt="Fabric detail" class="w-full h-full object-cover" data-alt="Microscopic view of fine wool weaving showing precision and material quality with warm red highlights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhs6erNfbA1k48T_BxLbwjwS2eSuptClqfAu-apuBwpk3e7wI3TK8laNgDid-BvPd2fX-mKEU5uWWMbu-ujwA9vet7ky0VAfocXbJ3Bx38WtqFmdoomKtIIlDE9awISX35rM6T0pF3GkDZlK_omGb-_h83WE7A7EyCaynIsb6UtAxHE7Sr2obgsCVYcEAcNU1JOx1O8m8RIZtM1_6XrmJpqYzzZpMu1zWx2Te3RTfvaDQi2rLopHX63tYH5ses8bKaEqxpG95VFmA"/>
+</div>
+<div class="aspect-square rounded-xl overflow-hidden bg-surface-container-low cursor-pointer">
+<img alt="Stitch detail" class="w-full h-full object-cover" data-alt="Macro photo of perfect stitching on a suit lapel showing master craftsmanship and artisan skill" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBw6IbIhNBJQ1KW9GNFl7Dyj9J0zMgF9K84Q_M6NZBErdwS2V6nmME3Fhvk-V2NUrEilOCQ8v9Cc7IfvPCvVtqNtHnLwvJrprSfqyVAQC5Yibr-1XE3tUiSpA_CytIxKf47usTva-k-lSUascO6SrFy9NbqFmp9VIpLsqbQ-BXyMpZXQ_2wGvy4_9wa7jK5YRwe4S1VfQlKDxaV2dQWABgKn0CSFwG7cgsbrTpRgBnHJe6VQXRGotgF4Pv0d5bK75K_H0CS_uN4NH4"/>
+</div>
+<div class="aspect-square rounded-xl overflow-hidden bg-surface-container-low cursor-pointer">
+<img alt="Model view" class="w-full h-full object-cover" data-alt="Lifestyle shot of a professional man wearing a tailored blazer in a modern minimalist architectural setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZjbQ9Zimwjd_H83xEHA-Zd8u-N-4NIx3Y7j2dZNTrsVoFsrzPljB3JkzDb0kMzN3qEfSnw5APAGKLTBLyDojo0LdtDpyPpxNtvgGA0XCmOMf5PX_3lENG7UYnRJQZMX9wCjffY44AfzZP_BM-h9HI5Sy1tmCWJxi-Go4xUkNWdXRAFXkb3EqSi-M4QAIkv4RN6h8NjHAzsTFSbikZXk0QPMqRkYsaLo71Qj9YTEJ4mplo-uiM5N-X7f3bUHWqQkDw-MqDbW4kdx0"/>
+</div>
+<div class="aspect-square rounded-xl overflow-hidden bg-surface-container-low flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-3xl">play_circle</span>
+</div>
+</div>
+</div>
+<!-- Right Column: Product Content -->
+<div class="lg:col-span-5 pt-4">
+<nav class="flex mb-8 space-x-2 text-[10px] font-bold tracking-widest uppercase text-on-surface-variant font-label">
+<a class="hover:text-primary transition-colors" href="#">Catalog</a>
+<span>/</span>
+<a class="hover:text-primary transition-colors" href="#">Formal Wear</a>
+<span>/</span>
+<span class="text-on-surface">Signature Series</span>
+</nav>
+<h1 class="text-5xl font-extrabold font-headline text-on-surface tracking-tighter mb-4 leading-none">
+                    The Artisan <br/> Oxford Signature
+                </h1>
+<div class="flex items-baseline space-x-4 mb-8">
+<span class="text-3xl font-bold font-headline text-primary">$189.00</span>
+<span class="text-on-surface-variant text-sm line-through opacity-50">$245.00</span>
+</div>
+<p class="text-on-surface-variant leading-relaxed font-body mb-10 text-lg">
+                    A masterclass in textile engineering. Hand-finished in our Modern Atelier, this Oxford piece uses double-mercerized Egyptian cotton for a finish that breathes while maintaining a crisp, architectural silhouette.
+                </p>
+<!-- Fabric Selection -->
+<div class="mb-10">
+<div class="flex justify-between items-end mb-4">
+<label class="text-xs font-bold tracking-widest uppercase text-on-surface font-label">Select Material</label>
+<span class="text-[10px] text-primary font-bold uppercase underline cursor-pointer">Material Guide</span>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<button class="flex items-center p-3 rounded-xl border-2 border-primary bg-surface-container-lowest transition-all text-left">
+<div class="w-12 h-12 rounded-lg bg-surface-container mr-4 overflow-hidden">
+<img alt="Oxford" data-alt="Close-up of white oxford fabric texture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAijsII3C9ELrazb-MA4DnoU7MVKGofdmG3cHCI01THcx7DiDukjWnzyi6CVlGwFAk1uyQvw0csTFd5zP2l8ISoALLtblUuFSO0Gl9ylrnIJKc5pO8TvGH1jr47uU-ELRYsZ3QrwhHePLHU2V1RUW0Hm7K1-MQrqOreQZmBTsDb4d_eiGzcCoIJyh-VE-RHNdVWEuc019d5teOpqTAvCuknKr-lUi0k7QFWrXSbvdD3YU4AiDB_KBVa9dwiekJu98FNUG0ZcRNpXf8"/>
+</div>
+<div>
+<div class="text-sm font-bold font-headline">Egyptian Cotton</div>
+<div class="text-[10px] text-on-surface-variant uppercase tracking-tighter">Premium Breathable</div>
+</div>
+</button>
+<button class="flex items-center p-3 rounded-xl border-2 border-transparent bg-surface-container-low hover:bg-surface-container-high transition-all text-left">
+<div class="w-12 h-12 rounded-lg bg-surface-container mr-4 overflow-hidden">
+<img alt="Linen" data-alt="Close-up of natural linen fabric weave" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUWNOCne68ZxlgEAYRtAiPwvFVO0Ryume1DxNsAjFsS2N6rJnxe8KgAbOoB8hMFY3MX59bbbf8nEsCcIOvY4F7Jp5joV10kp97hN7_tWSg2egrHcLKe5Kwfztgo132hg_2fGPBWJUD-pCNZeq_HRvryRYEj6gWRZdfzSju9OWNa-QMz7oa8zSSdzbAkdj3CgINa_pkSicbHOI8v1SzpFgKbV85IpuFkFmMn1IdTHI5EL4U5knCHWyL0FMyyzE1Y27IO59ii-LuheE"/>
+</div>
+<div>
+<div class="text-sm font-bold font-headline">Italian Linen</div>
+<div class="text-[10px] text-on-surface-variant uppercase tracking-tighter">+ $20.00</div>
+</div>
+</button>
+</div>
+</div>
+<!-- Customizations Bento -->
+<div class="mb-12 grid grid-cols-2 gap-4">
+<div class="bg-surface-container-low p-6 rounded-2xl flex flex-col justify-between">
+<span class="text-[10px] font-bold tracking-widest uppercase text-on-surface-variant font-label mb-2">Fit Profile</span>
+<div class="flex items-center justify-between group cursor-pointer">
+<span class="text-lg font-bold font-headline">Bespoke Slim</span>
+<span class="material-symbols-outlined text-primary group-hover:translate-x-1 transition-transform">chevron_right</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-6 rounded-2xl flex flex-col justify-between">
+<span class="text-[10px] font-bold tracking-widest uppercase text-on-surface-variant font-label mb-2">Collar Style</span>
+<div class="flex items-center justify-between group cursor-pointer">
+<span class="text-lg font-bold font-headline">Spread</span>
+<span class="material-symbols-outlined text-primary group-hover:translate-x-1 transition-transform">keyboard_arrow_down</span>
+</div>
+</div>
+</div>
+<!-- CTA -->
+<div class="flex flex-col space-y-4">
+<button class="editorial-gradient text-on-primary py-5 rounded-2xl font-bold font-headline text-xl shadow-lg shadow-primary/20 hover:scale-[1.01] transition-transform active:scale-95 flex items-center justify-center space-x-3">
+<span>Custom Order</span>
+<span class="material-symbols-outlined">straighten</span>
+</button>
+<p class="text-center text-[10px] text-on-surface-variant uppercase tracking-[0.2em] font-label">
+                        Handcrafted in 14-21 business days
+                    </p>
+</div>
+<!-- Trust Badges -->
+<div class="mt-12 pt-12 border-t border-outline-variant/30 grid grid-cols-3 gap-4">
+<div class="text-center">
+<span class="material-symbols-outlined text-primary mb-2">verified</span>
+<div class="text-[10px] font-bold uppercase tracking-tighter">Certified Fabric</div>
+</div>
+<div class="text-center">
+<span class="material-symbols-outlined text-primary mb-2">shutter_speed</span>
+<div class="text-[10px] font-bold uppercase tracking-tighter">Rapid Tailoring</div>
+</div>
+<div class="text-center">
+<span class="material-symbols-outlined text-primary mb-2">public</span>
+<div class="text-[10px] font-bold uppercase tracking-tighter">Global Shipping</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Detail Sections -->
+<section class="mt-32">
+<div class="flex flex-col md:flex-row gap-12 items-center">
+<div class="md:w-1/2">
+<h2 class="text-4xl font-black font-headline tracking-tighter mb-6">The Precision <br/> of Measurement</h2>
+<p class="text-on-surface-variant font-body mb-8 leading-relaxed max-w-lg">
+                        Our proprietary measurement algorithm ensures a perfect fit by analyzing over 12 body points. We don't just sell clothes; we architect an extension of your persona.
+                    </p>
+<div class="space-y-4">
+<div class="flex items-center space-x-4 p-4 rounded-xl bg-surface-container-lowest shadow-sm border border-outline-variant/10">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">design_services</span>
+</div>
+<div>
+<h4 class="font-bold text-sm">3D Virtual Fitting</h4>
+<p class="text-xs text-on-surface-variant">See the drape before we cut the cloth.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="md:w-1/2 relative">
+<div class="bg-surface-container h-96 rounded-2xl overflow-hidden shadow-2xl">
+<img alt="Workshop" class="w-full h-full object-cover" data-alt="Interior of a modern high-end tailoring workshop with specialized lighting and organized tools of the trade" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDf-wxE3woJUebRFu-uINoqcJ6Mr03cJ-1mBDy1RKPnwTm00ORCA012vm2gPnIRutBCnZ50IeskNfLoEXK7cWxib8uawrrk3h4EeRYbk3eGczttnhLXdMWbWOxmj-7qwtIaF2b0PvuodKk-a3nH4fqtSs9sGB-LGC8l6WSg-gq74L0ZG668X0J3wtCp000JZELf76TnpmrMYd-EJP2uamSwgkaLr5VyF3vIggLVKfBUuM0B39Acvy2bB1Zi-6HY6kEBFNVxEB8ssKU"/>
+</div>
+<div class="absolute -bottom-6 -left-6 bg-white p-6 rounded-2xl shadow-xl max-w-xs">
+<div class="flex items-center space-x-4">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-zinc-200">
+<img alt="Tailor" data-alt="Portrait of a master tailor in professional attire" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlJlBFGNcwhJXXyIDRjEHMUs-_9_blu4-dN3xVcdbnXbCwVm5dfcAmV0Q_gNlO-lXi708N_WW01flx0PPIA-3KRnEM11BcMjcadwGbaRm5ZqYCOEZrKlgMJlzuw7hm95TavFsd4Esxiv706G5IHaWndxGWqsCVMiHM4hCXgLn0D8aCgKPyxmNYGj5zUZiYKYFyU4sGCFkbpzVoBJG7SXB_Snx8TZZNEdI9xyCvEkb4V8khgMa62wJV7T4jcGFqcwsLoxt89KH5lZE"/>
+</div>
+<div>
+<div class="font-bold text-sm">Master Tailor Marco</div>
+<div class="text-[10px] uppercase font-bold text-primary">Chief of Construction</div>
+</div>
+</div>
+<p class="text-xs italic mt-4 text-on-surface-variant leading-relaxed">
+                            "Every stitch is a promise of quality that we take personally."
+                        </p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-zinc-50 dark:bg-zinc-950 full-width py-12 px-8 border-t-0 tonal-shift-bg-zinc-100">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 max-w-screen-2xl mx-auto">
+<div class="col-span-1 md:col-span-1">
+<div class="text-lg font-bold text-zinc-900 dark:text-zinc-50 font-['Manrope'] mb-4">
+                    Atelier Konveksi
+                </div>
+<p class="text-sm text-zinc-500 dark:text-zinc-400 font-['Plus_Jakarta_Sans']">
+                    The intersection of industrial power and bespoke artistry. Redefining modern apparel production.
+                </p>
+</div>
+<div class="col-span-1">
+<h5 class="font-bold text-zinc-900 dark:text-zinc-50 mb-4 text-sm uppercase tracking-widest">Resources</h5>
+<ul class="space-y-3">
+<li><a class="font-['Plus_Jakarta_Sans'] text-sm text-zinc-500 hover:text-zinc-900 transition-colors" href="#">Fabric Guide</a></li>
+<li><a class="font-['Plus_Jakarta_Sans'] text-sm text-zinc-500 hover:text-zinc-900 transition-colors" href="#">Sustainability</a></li>
+<li><a class="font-['Plus_Jakarta_Sans'] text-sm text-zinc-500 hover:text-zinc-900 transition-colors" href="#">Wholesale</a></li>
+</ul>
+</div>
+<div class="col-span-1">
+<h5 class="font-bold text-zinc-900 dark:text-zinc-50 mb-4 text-sm uppercase tracking-widest">Legal</h5>
+<ul class="space-y-3">
+<li><a class="font-['Plus_Jakarta_Sans'] text-sm text-zinc-500 hover:text-zinc-900 transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="font-['Plus_Jakarta_Sans'] text-sm text-zinc-500 hover:text-zinc-900 transition-colors" href="#">Terms of Service</a></li>
+</ul>
+</div>
+<div class="col-span-1">
+<h5 class="font-bold text-zinc-900 dark:text-zinc-50 mb-4 text-sm uppercase tracking-widest">Newsletter</h5>
+<div class="flex">
+<input class="bg-white border border-zinc-200 px-4 py-2 rounded-l-xl text-sm focus:ring-1 focus:ring-primary focus:border-primary outline-none w-full" placeholder="Email" type="email"/>
+<button class="bg-primary text-white px-4 py-2 rounded-r-xl font-bold transition-opacity hover:opacity-90">
+<span class="material-symbols-outlined">east</span>
+</button>
+</div>
+</div>
+</div>
+<div class="max-w-screen-2xl mx-auto mt-12 pt-8 border-t border-zinc-200/50 flex flex-col md:flex-row justify-between items-center text-zinc-500 text-xs font-['Plus_Jakarta_Sans']">
+<div>© 2024 Modern Atelier Konveksi. Precision in every stitch.</div>
+<div class="flex space-x-6 mt-4 md:mt-0">
+<span class="material-symbols-outlined hover:text-primary cursor-pointer transition-colors">brand_awareness</span>
+<span class="material-symbols-outlined hover:text-primary cursor-pointer transition-colors">public</span>
+<span class="material-symbols-outlined hover:text-primary cursor-pointer transition-colors">verified_user</span>
+</div>
+</div>
+</footer>
+</body></html>

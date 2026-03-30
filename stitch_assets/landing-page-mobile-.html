@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "inverse-on-surface": "#f1f1f1",
+            "on-tertiary-fixed-variant": "#004d65",
+            "error": "#ba1a1a",
+            "on-error": "#ffffff",
+            "outline-variant": "#e4beba",
+            "on-surface": "#1a1c1c",
+            "surface-variant": "#e2e2e2",
+            "background": "#f9f9f9",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-high": "#e8e8e8",
+            "secondary-fixed-dim": "#ffb3ac",
+            "tertiary-fixed-dim": "#7bd1f8",
+            "secondary-container": "#fd867d",
+            "surface-dim": "#dadada",
+            "on-primary-fixed": "#410003",
+            "inverse-primary": "#ffb3ac",
+            "error-container": "#ffdad6",
+            "on-primary-fixed-variant": "#930010",
+            "on-secondary-fixed-variant": "#802824",
+            "tertiary": "#005f7b",
+            "primary": "#af101a",
+            "on-secondary-container": "#741e1c",
+            "inverse-surface": "#2f3131",
+            "primary-fixed": "#ffdad6",
+            "on-background": "#1a1c1c",
+            "on-tertiary": "#ffffff",
+            "on-primary-container": "#fff2f0",
+            "tertiary-container": "#00799c",
+            "on-primary": "#ffffff",
+            "surface-bright": "#f9f9f9",
+            "on-secondary-fixed": "#410003",
+            "surface": "#f9f9f9",
+            "primary-container": "#d32f2f",
+            "surface-tint": "#ba1a20",
+            "on-surface-variant": "#5b403d",
+            "primary-fixed-dim": "#ffb3ac",
+            "on-tertiary-container": "#e9f7ff",
+            "on-tertiary-fixed": "#001f2a",
+            "secondary": "#9f3f39",
+            "on-secondary": "#ffffff",
+            "outline": "#8f6f6c",
+            "on-error-container": "#93000a",
+            "surface-container-highest": "#e2e2e2",
+            "surface-container-low": "#f3f3f3",
+            "surface-container": "#eeeeee",
+            "tertiary-fixed": "#bee9ff",
+            "secondary-fixed": "#ffdad6"
+          },
+          fontFamily: {
+            "headline": ["Manrope"],
+            "body": ["Plus Jakarta Sans"],
+            "label": ["Plus Jakarta Sans"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1.5rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f9f9f9; color: #1a1c1c; }
+    h1, h2, h3 { font-family: 'Manrope', sans-serif; }
+    .hero-gradient { background: linear-gradient(135deg, #af101a 0%, #d32f2f 100%); }
+    /* Mobile Menu Toggle */
+    #mobile-menu:target { display: flex; }
+  </style>
+</head>
+<body class="bg-background text-on-surface selection:bg-primary-fixed selection:text-on-primary-fixed overflow-x-hidden">
+<!-- TopNavBar Implementation -->
+<nav class="bg-white/80 dark:bg-zinc-950/80 backdrop-blur-md sticky top-0 z-50 shadow-[0_4px_30px_rgba(26,28,28,0.04)]">
+<div class="flex justify-between items-center w-full px-4 md:px-8 py-4 max-w-screen-2xl mx-auto">
+<div class="text-xl md:text-2xl font-black text-zinc-900 dark:text-zinc-50 tracking-tighter">
+        Atelier Konveksi
+      </div>
+<div class="hidden md:flex items-center space-x-8">
+<a class="text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors" href="#">Catalog</a>
+<a class="text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors" href="#">Process</a>
+<a class="text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors" href="#">Materials</a>
+<a class="text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors" href="#">Showcase</a>
+</div>
+<div class="flex items-center space-x-2 md:space-x-6">
+<button class="material-symbols-outlined text-zinc-600 hover:text-primary transition-colors p-2">search</button>
+<button class="hidden sm:block bg-primary hero-gradient text-on-primary px-6 py-2.5 rounded-xl font-bold font-headline tracking-tight hover:scale-[1.02] transition-transform duration-200 active:scale-95">
+          Order Now
+        </button>
+<!-- Mobile Menu Trigger -->
+<a class="md:hidden material-symbols-outlined text-zinc-900 p-2" href="#mobile-menu">menu</a>
+</div>
+</div>
+<!-- Mobile Menu Overlay -->
+<div class="hidden fixed inset-0 bg-white z-[60] flex-col p-8 transition-all" id="mobile-menu">
+<div class="flex justify-between items-center mb-12">
+<div class="text-xl font-black text-zinc-900 tracking-tighter">Atelier Konveksi</div>
+<a class="material-symbols-outlined text-zinc-900 text-3xl" href="#">close</a>
+</div>
+<div class="flex flex-col space-y-8">
+<a class="text-2xl font-bold text-zinc-900" href="#">Catalog</a>
+<a class="text-2xl font-bold text-zinc-900" href="#">Process</a>
+<a class="text-2xl font-bold text-zinc-900" href="#">Materials</a>
+<a class="text-2xl font-bold text-zinc-900" href="#">Showcase</a>
+</div>
+<div class="mt-auto flex flex-col gap-4">
+<button class="w-full bg-primary hero-gradient text-on-primary py-5 rounded-2xl font-black text-lg">Order Now</button>
+<p class="text-center text-zinc-400 text-sm">© 2024 Atelier Konveksi</p>
+</div>
+</div>
+</nav>
+<!-- Hero Section -->
+<section class="relative bg-surface-container-lowest min-h-[calc(100vh-80px)] md:min-h-[921px] flex items-center overflow-hidden">
+<div class="max-w-screen-2xl mx-auto px-6 md:px-8 w-full grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center py-12 md:py-24">
+<div class="z-10 text-center lg:text-left">
+<span class="inline-block px-4 py-1.5 bg-primary-fixed text-on-primary-fixed-variant rounded-full text-[10px] md:text-xs font-bold tracking-[0.1em] uppercase mb-6">
+          Premium Tailoring Services
+        </span>
+<h1 class="text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-tighter text-on-surface leading-[1.05] mb-6 md:mb-8">
+          Custom Clothing <br class="hidden md:block"/><span class="text-primary">Made Simple</span>
+</h1>
+<p class="text-base md:text-lg text-on-surface-variant max-w-lg mx-auto lg:mx-0 mb-8 md:mb-12 font-body leading-relaxed">
+          From high-resolution prototypes to full-scale production. We blend artisanal precision with modern efficiency to bring your brand's vision to life.
+        </p>
+<div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-4">
+<button class="w-full sm:w-auto px-10 py-4 md:py-5 bg-primary hero-gradient text-on-primary rounded-2xl font-bold text-lg hover:scale-[1.02] transition-transform shadow-lg shadow-primary/20">
+            Order Now
+          </button>
+<button class="w-full sm:w-auto px-10 py-4 md:py-5 border-2 border-outline-variant text-on-surface font-bold text-lg rounded-2xl hover:bg-surface-container-low transition-colors">
+            View Catalog
+          </button>
+</div>
+</div>
+<div class="relative h-full flex items-center justify-center lg:justify-end mt-8 lg:mt-0">
+<div class="relative w-full aspect-[4/5] max-w-[320px] md:max-w-md rounded-2xl overflow-hidden shadow-2xl">
+<img alt="Tailoring" class="w-full h-full object-cover" data-alt="Close-up of a high-end red suit fabric being measured by a professional tailor in a sunlit modern studio atmosphere" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCksC7da_-EiN4v4oGQM-bEE1n0ovmem0dNrPHr-qPlf5fEaG8iO1RceI5Le8xH3bh6sTRfSpS5oC2jPt7oy98d6mgRpohk_uuakdc79R88hliGLDVv2mwhNGT4Z-TB4I645AcCd_ymIp0aEf_a0oneJM3b4LVl1aeSs6gVsJdPoMrWvj2hBHXPRa1n95w8gGU5UEn0h5A2YmReotCLvrbm9sgNaf0nnCap4m2i0sd049VEvMf6stbnAesfJ12DvG6nVi2oXoqIVOI"/>
+<div class="absolute inset-0 bg-gradient-to-t from-zinc-950/40 to-transparent"></div>
+</div>
+<!-- Decorative Floating Elements - Responsive hidden -->
+<div class="absolute -bottom-6 -left-2 md:-left-6 bg-white p-4 md:p-6 rounded-2xl shadow-xl scale-90 md:scale-100">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 md:w-12 md:h-12 bg-primary-fixed flex items-center justify-center rounded-xl text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<div>
+<p class="font-bold text-on-surface text-sm md:text-base">100% Quality</p>
+<p class="text-[10px] md:text-xs text-on-surface-variant">Cotton &amp; Silk Blend</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 3-Step Process Section -->
+<section class="py-16 md:py-24 bg-surface-container-low">
+<div class="max-w-screen-2xl mx-auto px-6 md:px-8">
+<div class="mb-12 md:mb-16 text-center md:text-left">
+<h2 class="text-3xl md:text-4xl font-extrabold tracking-tight mb-4">Crafting Your Vision</h2>
+<p class="text-on-surface-variant max-w-xl mx-auto md:mx-0">Our streamlined workflow ensures every stitch meets the highest standards of excellence.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+<!-- Step 1 -->
+<div class="bg-surface-container-lowest p-8 md:p-10 rounded-2xl transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+<div class="w-14 h-14 md:w-16 md:h-16 bg-primary-fixed flex items-center justify-center rounded-2xl mb-6 md:mb-8">
+<span class="material-symbols-outlined text-primary text-2xl md:text-3xl">architecture</span>
+</div>
+<h3 class="text-lg md:text-xl font-bold mb-3 md:mb-4">1. Design</h3>
+<p class="text-sm md:text-base text-on-surface-variant leading-relaxed">Collaborate with our designers to finalize patterns, silhouettes, and technical specifications for your collection.</p>
+</div>
+<!-- Step 2 -->
+<div class="bg-surface-container-lowest p-8 md:p-10 rounded-2xl transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+<div class="w-14 h-14 md:w-16 md:h-16 bg-primary-fixed flex items-center justify-center rounded-2xl mb-6 md:mb-8">
+<span class="material-symbols-outlined text-primary text-2xl md:text-3xl">texture</span>
+</div>
+<h3 class="text-lg md:text-xl font-bold mb-3 md:mb-4">2. Fabric</h3>
+<p class="text-sm md:text-base text-on-surface-variant leading-relaxed">Select from our curated library of premium textiles, ethically sourced from the world's finest mills.</p>
+</div>
+<!-- Step 3 -->
+<div class="bg-surface-container-lowest p-8 md:p-10 rounded-2xl transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+<div class="w-14 h-14 md:w-16 md:h-16 bg-primary-fixed flex items-center justify-center rounded-2xl mb-6 md:mb-8">
+<span class="material-symbols-outlined text-primary text-2xl md:text-3xl">straighten</span>
+</div>
+<h3 class="text-lg md:text-xl font-bold mb-3 md:mb-4">3. Stitch</h3>
+<p class="text-sm md:text-base text-on-surface-variant leading-relaxed">Our master tailors execute every piece with precision, followed by a rigorous 15-point quality control check.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Product Showcase Grid -->
+<section class="py-16 md:py-24 bg-surface">
+<div class="max-w-screen-2xl mx-auto px-6 md:px-8">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-12 md:mb-16 gap-6">
+<div class="text-center md:text-left">
+<h2 class="text-3xl md:text-4xl font-extrabold tracking-tight mb-4">The Atelier Showcase</h2>
+<p class="text-on-surface-variant">Explore our latest premium garment constructions.</p>
+</div>
+<a class="text-primary font-bold flex items-center justify-center md:justify-start gap-2 hover:gap-4 transition-all group" href="#">
+          Browse Full Catalog <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+<!-- Product 1 -->
+<div class="group">
+<div class="aspect-[3/4] rounded-2xl overflow-hidden bg-surface-container-low mb-4 md:mb-6 relative">
+<img alt="Suit" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Elegant charcoal grey tailored suit jacket hanging on a wooden hanger against a minimalist off-white studio background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8KNzr1N4u4fO5JtwA_JT-12iLqf1aCWQn_Flbz7uGQF_UyDmVrkEj3jCRf5Ezj__YYu9DCMCZlR5GRFH2Fk1-FqfJMBPV1Fw9rdrS5kh8R-TOv9Z5npevYfwXu46OVwZfBEXWFq6wVJvJWcAU26ZI2X12Y8IDGBIhefHKcA_jIz2QF3aGHKzg_dSI3pb1rk5IYtt5DoHP4grbfv9U3oXa4HjP6lTKgFWrFTioZRv_ZdQeq7mC-tu3QndGSs9Hv6Q1VcXHUB0GXaY"/>
+<div class="absolute top-4 left-4">
+<span class="bg-white/90 backdrop-blur text-on-surface px-3 py-1 rounded-full text-[10px] font-bold shadow-sm">Bespoke</span>
+</div>
+</div>
+<h3 class="text-base md:text-lg font-bold group-hover:text-primary transition-colors">Executive Wool Blazer</h3>
+<p class="text-xs md:text-sm text-on-surface-variant">Signature Fit • Italian Wool</p>
+</div>
+<!-- Product 2 -->
+<div class="group">
+<div class="aspect-[3/4] rounded-2xl overflow-hidden bg-surface-container-low mb-4 md:mb-6 relative">
+<img alt="Shirt" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Crisp white oxford cotton shirt folded neatly showing detailed collar and button texture in soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPADsnAx2zwm_FAcb00Ajxf3aml3Vc7iT2pkx8rJhRnoVKJ_gXbHE-7_pcaE4Y3vLmuE3WzDd445pWiSs05LtM_78XyIVwf_Rt-cnp1zjPU_oHKplz2HaXB4j99XlNqB7jCQzi0Nb0LFx3cV4GA8OOzYlTI5UZp1_o-bBjB_xSsmEKuRyrEBK6jjJqt-wpII7zKes8IuEPzUeOghwiK9Jgipfk4VGCm_0oOYyKU1pydWSFIe7uu0hWHkLRPwpoDklDvBdN4ANmnVI"/>
+<div class="absolute top-4 left-4">
+<span class="bg-white/90 backdrop-blur text-on-surface px-3 py-1 rounded-full text-[10px] font-bold shadow-sm">Essentials</span>
+</div>
+</div>
+<h3 class="text-base md:text-lg font-bold group-hover:text-primary transition-colors">Artisan Oxford Shirt</h3>
+<p class="text-xs md:text-sm text-on-surface-variant">Pima Cotton • Reinforced Stitching</p>
+</div>
+<!-- Product 3 -->
+<div class="group">
+<div class="aspect-[3/4] rounded-2xl overflow-hidden bg-surface-container-low mb-4 md:mb-6 relative">
+<img alt="Outerwear" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Luxury camel hair overcoat drape over a minimal chair silhouette with elegant soft shadows and warm aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_8v-JvD5VuHjouxsYrTALZ-wG5GiEkFKH7sWs0gpDrXN9yLXKPXLWMQykSgvl4CgN5QbNr73MZyHoILyvcfZ0DJMDr-qt5bYFSsJkdbrAJzAkJC1L-uSPbiVf4R-FoWOufTRpVKYj-RbaWhZGPWtSLhro3q80la6NOrQ8Uo8_rsMlnG6p1C29A-dIVuPRpQ-dlmtwm7e3LdiGaKiSXOXOfxB0mNOqMilxTbMxujI8qGRxlhN3B0Xcp_Two-kOQR4nGQaD6RULUPE"/>
+<div class="absolute top-4 left-4">
+<span class="bg-white/90 backdrop-blur text-on-surface px-3 py-1 rounded-full text-[10px] font-bold shadow-sm">Seasonal</span>
+</div>
+</div>
+<h3 class="text-base md:text-lg font-bold group-hover:text-primary transition-colors">Camel Trench Coat</h3>
+<p class="text-xs md:text-sm text-on-surface-variant">Sustainable Cashmere • Satin Lining</p>
+</div>
+<!-- Product 4 -->
+<div class="group">
+<div class="aspect-[3/4] rounded-2xl overflow-hidden bg-surface-container-low mb-4 md:mb-6 relative">
+<img alt="Casual" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Premium heavy-weight oversized hoodie in cream color showcasing thick texture and minimalist design detail" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNNiLx8ZXiKcBLS9QvHTZBXvejWWMFOXMAJDsbsbI522FAjY1ZoDaWSJvhh-ATdGUqPTQKIlH5KUuW-MtCmuMP3oUoNM5K3IYLj4DybIFxkuR5iAUGw9R7ARmhjwqN3jTP_-SSs51_aTRrqkVMOIB2wpvBYf_R8B2byGBgG1KhOgmmkqfTu1dFFGhJDPxV-9h1wS5IIc_3Mj-iLhh7IbTCdj0VRkbV9EnD1KjistrWliCr4eUgj9Hs11zFJjPSOBxot4mo4cGTmmU"/>
+<div class="absolute top-4 left-4">
+<span class="bg-white/90 backdrop-blur text-on-surface px-3 py-1 rounded-full text-[10px] font-bold shadow-sm">Modern</span>
+</div>
+</div>
+<h3 class="text-base md:text-lg font-bold group-hover:text-primary transition-colors">Heavyweight Studio Hoodie</h3>
+<p class="text-xs md:text-sm text-on-surface-variant">French Terry • Custom Dye</p>
+</div>
+</div>
+</div>
+</section>
+<!-- About Section -->
+<section class="py-16 md:py-24 bg-surface-container-lowest">
+<div class="max-w-screen-2xl mx-auto px-6 md:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+<div class="order-2 lg:order-1 relative px-4 md:px-0">
+<div class="grid grid-cols-2 gap-4">
+<img alt="Tailor hands" class="rounded-2xl w-full h-48 md:h-64 object-cover" data-alt="Close-up of artisan hands carefully stitching red thread through premium dark fabric using a vintage sewing machine" src="https://lh3.googleusercontent.com/aida-public/AB6AXuASKFWOpPZTYNFt2_h9fRJozAoZ-BmgqmKmlyIJEgYhvI1hnvJc7FQQCtQ1d0V4ugA-uvX7fbU8QQKV2SYqKmilFo1L0b2F8tgc0GjGSZcg4s8OH3BRRME1keiGdJUX5JITt9lclrmOtnZ95sHebHXuH3HkWiNW8bz9jWb-wxrgh2gpysbsI4yMMIVW8DtjqiY7P-pVKBReXGYkGUPRt8AONZiaVp2LDOXcOKNVDhLyoce5WZVE1-PzvhFB-z1PAxI6kt9-WWqHHmA"/>
+<img alt="Sewing shop" class="rounded-2xl w-full h-64 md:h-80 object-cover mt-8 md:mt-12" data-alt="Interior of a professional garment factory with rows of clean workstations and organized fabric rolls under bright studio lights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBw3xANsqYE8Ae_hvyWGoTfcbAlieRC0cfH4clcfRyRgf0FvggEJuNJ4sCWH3EDSM3TouZLVeODfN3u-WOdLmZmY160H-xWXheKyKeE_RS8nNNY8IkXc2ItbsWs4purKOgxGns0JODE6cJjdI8ZSf5uepPbJOlp7n2L99O4j2kgugi9zEuezntCdW_RMSLyxud8ury4MzfTH7EVvX7h3UvlcMCMnidv8oAbz_enAB3ax9uXpXKaU7nZb8cC46vFiUBygmqef99s2XA"/>
+</div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-primary text-on-primary p-6 md:p-8 rounded-2xl shadow-2xl scale-75 md:scale-100">
+<p class="text-3xl md:text-4xl font-black font-headline">15+</p>
+<p class="text-[10px] md:text-sm uppercase tracking-widest font-bold opacity-80">Years of Precision</p>
+</div>
+</div>
+<div class="order-1 lg:order-2 text-center lg:text-left">
+<h2 class="text-3xl md:text-4xl font-extrabold tracking-tight mb-6 md:mb-8">Modern Precision, <br class="hidden md:block"/>Legacy Craftsmanship</h2>
+<p class="text-on-surface-variant text-base md:text-lg leading-relaxed mb-6">
+          Atelier Konveksi was founded on a simple principle: high-quality manufacturing should be accessible without compromising on the artisanal touch. 
+        </p>
+<p class="text-on-surface-variant text-base md:text-lg leading-relaxed mb-8 md:mb-10">
+          We operate at the intersection of traditional tailoring and industrial technology. Our team of 50+ master tailors works alongside modern pattern-making software to ensure every garment is perfect down to the millimeter.
+        </p>
+<div class="flex flex-col gap-4 max-w-md mx-auto lg:mx-0">
+<div class="flex items-center gap-4 text-left">
+<span class="material-symbols-outlined text-primary shrink-0" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-bold text-on-surface text-sm md:text-base">Sustainable Fabric Sourcing</span>
+</div>
+<div class="flex items-center gap-4 text-left">
+<span class="material-symbols-outlined text-primary shrink-0" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-bold text-on-surface text-sm md:text-base">Digital Measurement Precision</span>
+</div>
+<div class="flex items-center gap-4 text-left">
+<span class="material-symbols-outlined text-primary shrink-0" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-bold text-on-surface text-sm md:text-base">End-to-End Logistics Support</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Banner -->
+<section class="py-16 md:py-24 px-4 md:px-8">
+<div class="max-w-screen-2xl mx-auto hero-gradient rounded-3xl p-8 md:p-20 text-center relative overflow-hidden">
+<div class="absolute top-0 right-0 w-48 h-48 md:w-64 md:h-64 bg-white/5 rounded-full -mr-24 md:-mr-32 -mt-24 md:-mt-32"></div>
+<div class="absolute bottom-0 left-0 w-32 h-32 md:w-48 md:h-48 bg-black/5 rounded-full -ml-16 md:-ml-24 -mb-16 md:-mb-24"></div>
+<div class="relative z-10 max-w-2xl mx-auto">
+<h2 class="text-3xl md:text-5xl font-black text-on-primary tracking-tight mb-6 leading-tight">Ready to Create Your Brand's Next Collection?</h2>
+<p class="text-on-primary/80 text-base md:text-lg mb-8 md:mb-12">Join over 500+ labels who trust Atelier Konveksi for their manufacturing needs.</p>
+<button class="w-full sm:w-auto bg-white text-primary px-10 py-4 md:py-5 rounded-2xl font-black text-lg hover:scale-[1.05] transition-transform shadow-xl">
+          Get Started Today
+        </button>
+</div>
+</div>
+</section>
+<!-- Footer Implementation -->
+<footer class="bg-zinc-50 dark:bg-zinc-950 full-width py-12 md:py-20 px-6 md:px-8 border-t-0">
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-12 max-w-screen-2xl mx-auto">
+<div class="col-span-1 md:col-span-1 text-center md:text-left">
+<div class="text-lg font-bold text-zinc-900 dark:text-zinc-50 mb-6">Atelier Konveksi</div>
+<p class="font-['Plus_Jakarta_Sans'] text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed max-w-xs mx-auto md:mx-0">
+          Premium custom garment manufacturing for visionary brands. Precision in every stitch, excellence in every detail.
+        </p>
+</div>
+<div class="text-center md:text-left">
+<h4 class="font-headline font-bold text-on-surface mb-6 uppercase text-[10px] tracking-widest">Resources</h4>
+<ul class="space-y-4">
+<li><a class="font-['Plus_Jakarta_Sans'] text-sm text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors" href="#">Fabric Guide</a></li>
+<li><a class="font-['Plus_Jakarta_Sans'] text-sm text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors" href="#">Sustainability</a></li>
+<li><a class="font-['Plus_Jakarta_Sans'] text-sm text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors" href="#">Wholesale</a></li>
+</ul>
+</div>
+<div class="text-center md:text-left">
+<h4 class="font-headline font-bold text-on-surface mb-6 uppercase text-[10px] tracking-widest">Legal</h4>
+<ul class="space-y-4">
+<li><a class="font-['Plus_Jakarta_Sans'] text-sm text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="font-['Plus_Jakarta_Sans'] text-sm text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors" href="#">Terms of Service</a></li>
+</ul>
+</div>
+<div class="text-center md:text-left">
+<h4 class="font-headline font-bold text-on-surface mb-6 uppercase text-[10px] tracking-widest">Social</h4>
+<div class="flex justify-center md:justify-start gap-4">
+<a class="w-10 h-10 rounded-full bg-zinc-200 flex items-center justify-center text-zinc-700 hover:bg-primary hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined text-lg">public</span>
+</a>
+<a class="w-10 h-10 rounded-full bg-zinc-200 flex items-center justify-center text-zinc-700 hover:bg-primary hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined text-lg">photo_camera</span>
+</a>
+</div>
+</div>
+</div>
+<div class="max-w-screen-2xl mx-auto mt-16 md:mt-24 pt-8 border-t border-zinc-200/50 flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="font-['Plus_Jakarta_Sans'] text-[11px] md:text-sm text-zinc-500 dark:text-zinc-400 text-center md:text-left">
+        © 2024 Modern Atelier Konveksi. Precision in every stitch.
+      </div>
+<div class="flex gap-8">
+<span class="text-[10px] md:text-xs font-bold text-on-surface-variant flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Production Hub Online
+        </span>
+</div>
+</div>
+</footer>
+</body></html>
